@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Easy Care Motors | D4 Engine Specialists</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- 1. GLOBAL VARIABLES & RESET --- */
+        :root {
+            --primary-blue: #003399;
+            --accent-red: #C91E3E;
+            --accent-green: #25D366;
+            --text-dark: #1A1A1A;
+            --text-light: #F4F4F4;
+            --white: #FFFFFF;
+            --whatsapp-green: #25D366;
+            /* Spacing scale */
+            --space-xs: 8px;
+            --space-sm: 16px;
+            --space-md: 24px;
+            --space-lg: 32px;
+            --space-xl: 48px;
+            --space-xxl: 60px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            font-weight: 400;
+            font-size: clamp(0.875rem, 2vw, 1rem);
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--white);
+            overflow-x: hidden; /* Prevent horizontal scroll */
+            padding-top: 70px; /* Space for sticky header */
+        }
+
+        body:not(.is-loaded) {
+            opacity: 0;
+        }
+
+        body.is-loaded {
+            opacity: 1;
+            transition: opacity 0.45s ease;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            line-height: 1.3;
+            letter-spacing: 0.3px;
+        }
+
+        h1 { font-size: clamp(2rem, 5vw, 3.5rem); }
+        h2 { font-size: clamp(1.5rem, 4vw, 2.5rem); }
+        h3 { font-size: clamp(1.25rem, 3vw, 1.875rem); }
+        h4 { font-size: clamp(1.125rem, 2.5vw, 1.5rem); }
+        h5 { font-size: clamp(1rem, 2vw, 1.25rem); }
+        h6 { font-size: clamp(0.875rem, 1.5vw, 1rem); }
+
+        .subheading {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            line-height: 1.4;
+            letter-spacing: 0.2px;
+        }
+
+        .hero-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            line-height: 1.2;
+        }
+
+        .btn-cta,
+        .btn-submit {
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        /* --- 2. SITE HEADER --- */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(6px);
+            border-bottom: 1px solid rgba(0,0,0,0.08);
+            z-index: 999;
+        }
+
+        .header-inner {
+            height: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: clamp(1.25rem, 3vw, 1.5rem);
+            letter-spacing: 0.2px;
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+        .brand-easy { color: var(--accent-red); }
+        .brand-care { color: var(--accent-green); }
+        .brand-motors { color: var(--primary-blue); }
+
+        .header-call {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 12px;
+            border-radius: 999px;
+            background: rgba(0,51,153,0.08);
+            color: var(--primary-blue);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+
+        .header-call i {
+            color: var(--primary-blue);
+        }
+
+        .header-call:hover {
+            background: rgba(0,51,153,0.12);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: var(--space-md);
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+            font-size: clamp(0.875rem, 2vw, 1rem);
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-dark);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .mobile-menu-toggle:focus {
+            outline: 2px solid var(--primary-blue);
+            outline-offset: 2px;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            padding: 10px 8px;
+            border-radius: 10px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(0,51,153,0.08);
+            color: var(--primary-blue);
+        }
+
+        .nav-cta {
+            background: var(--accent-red);
+            color: var(--white) !important;
+            padding: 10px 14px !important;
+            border-radius: 999px;
+            box-shadow: 0 10px 18px rgba(201, 30, 62, 0.25);
+        }
+
+        .nav-cta:hover {
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-toggle {
+                display: block;
+            }
+            
+            .nav-links {
+                display: none;
+                position: fixed;
+                top: 60px;
+                left: 0;
+                right: 0;
+                background: rgba(255, 255, 255, 0.98);
+                backdrop-filter: blur(10px);
+                flex-direction: column;
+                padding: 20px;
+                gap: 15px;
+                box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+                z-index: 998;
+                max-height: calc(100vh - 60px);
+                overflow-y: auto;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .nav-links a {
+                padding: 15px;
+                border-radius: 8px;
+                text-align: center;
+                font-size: 1.1rem;
+            }
+            
+            .site-header {
+                height: 60px;
+            }
+            body {
+                padding-top: 60px;
+            }
+            .header-call {
+                display: none;
+            }
+        }
+
+        /* --- 3. HERO SWIPER SECTION --- */
+        .hero-section {
+            height: 80vh; /* Takes up most of the mobile screen */
+            width: 100%;
+            position: relative;
+        }
+
+        .swiper {
+            width: 100%;
+            height: 100%;
+        }
+
+        .swiper-slide {
+            position: relative;
+            background-position: center;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Dark overlay to make text pop */
+        .slide-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, rgba(0,27,77,0.18), rgba(0,0,0,0.55));
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: var(--white);
+            padding: 20px;
+            max-width: 600px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            font-weight: 400;
+        }
+
+        .btn-cta {
+            background-color: var(--accent-red);
+            color: var(--white);
+            padding: 15px 30px;
+            font-size: 1rem;
+            font-weight: 800;
+            border-radius: 50px;
+            text-transform: uppercase;
+            box-shadow: 0 10px 22px rgba(201, 30, 62, 0.35);
+            animation: pulse 2s infinite;
+            display: inline-block;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px rgba(201, 30, 62, 0.45);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* --- 4. INFINITE LOGO SCROLL --- */
+        .specialist-strip {
+            background: #f8f9fa;
+            padding: var(--space-sm) 0;
+            overflow: hidden;
+            border-bottom: 4px solid var(--accent-red);
+        }
+
+        .logo-track {
+            display: flex;
+            width: max-content;
+            animation: scroll 25s linear infinite;
+        }
+
+        .logo-item {
+            display: flex;
+            align-items: center;
+            margin: 0 30px;
+            white-space: nowrap;
+        }
+
+        .logo-item img {
+            height: 50px; /* Fixed height for consistency */
+            width: auto;
+            margin-right: 10px;
+            object-fit: contain;
+        }
+
+        .logo-item span {
+            font-weight: 700;
+            color: var(--primary-blue);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* --- 5. SERVICES & DIAGNOSTICS ($15 COUNTER) --- */
+        .section-padding {
+            padding: var(--space-xxl) var(--space-sm);
+        }
+
+        .diagnostics-section {
+            background-color: var(--primary-blue);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .price-box {
+            margin: 30px 0;
+        }
+
+        .price-display {
+            font-size: 5rem;
+            font-weight: 800;
+            color: var(--accent-red);
+            font-family: 'Montserrat', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: baseline;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.15);
+        }
+        
+        .currency { font-size: 3rem; margin-right: 5px; }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .service-card {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+        .service-card i {
+            font-size: 2rem;
+            color: var(--accent-red);
+            margin-bottom: var(--space-xs);
+        }
+
+        /* Common Issues Grid */
+        .issues-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: var(--space-md);
+            margin-top: var(--space-lg);
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .issue-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--space-xs);
+            padding: var(--space-sm);
+            background: rgba(255,255,255,0.08);
+            border-radius: 8px;
+            transition: transform 0.25s ease, background 0.25s ease;
+        }
+
+        .issue-item i {
+            font-size: 1.8rem;
+        }
+
+        .issue-item span {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--white);
+            text-align: center;
+        }
+
+        .issue-item:hover {
+            transform: translateY(-4px);
+            background: rgba(255,255,255,0.12);
+        }
+
+        /* --- 6. REAL CAR GALLERY --- */
+        .gallery-section {
+            text-align: center;
+        }
+        .gallery-section h2 {
+            color: var(--primary-blue);
+            margin-bottom: var(--space-lg);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr; /* Mobile: 1 column */
+            gap: var(--space-sm);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        /* Tablet/Desktop */
+        @media (min-width: 768px) {
+            .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+            .hero-title { font-size: 3.5rem; }
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1); /* Zoom effect */
+        }
+
+        .model-tag {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: var(--space-xs);
+            font-weight: 700;
+        }
+
+        /* --- 7. LEAD GEN FORM (WHATSAPP FUNNEL) --- */
+        .lead-form-section {
+            background-color: #f4f4f4;
+        }
+
+        .form-container {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(0.875rem, 2vw, 1rem);
+            color: var(--primary-blue);
+            letter-spacing: 0.1px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: clamp(0.875rem, 2vw, 1rem);
+            font-family: 'Roboto', sans-serif;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--whatsapp-green);
+            color: var(--white);
+            border: none;
+            padding: 15px;
+            font-size: clamp(1rem, 2.5vw, 1.1rem);
+            font-weight: 700;
+            font-family: 'Montserrat', sans-serif;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            letter-spacing: 0.2px;
+        }
+        .btn-submit:hover {
+            background-color: #1ebc57;
+        }
+
+        .service-card,
+        .gallery-item,
+        .form-container {
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .service-card:hover,
+        .form-container:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 24px rgba(0,0,0,0.18);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px rgba(0,0,0,0.14);
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+            will-change: opacity, transform;
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+            .service-card,
+            .gallery-item,
+            .form-container,
+            .fab-btn {
+                transition: none;
+            }
+        }
+
+        /* --- 8. MAP & FOOTER --- */
+        .map-container iframe {
+            width: 100%;
+            height: 400px;
+            border: 0;
+        }
+
+        .footer {
+            background-color: #111;
+            color: #888;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .footer-phones a {
+            display: block;
+            color: var(--white);
+            font-size: clamp(1rem, 2.5vw, 1.1rem);
+            margin: 10px 0;
+            font-weight: 600;
+            font-family: 'Montserrat', sans-serif;
+            letter-spacing: 0.1px;
+        }
+
+        /* --- 9. FLOATING ACTION BUTTON (FAB) --- */
+        .fab-stack {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            z-index: 1000;
+        }
+
+        .fab-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 28px;
+            transition: transform 0.2s ease;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+        }
+
+        .fab-btn:hover {
+            transform: scale(1.07);
+        }
+
+        .fab-btn--whatsapp {
+            background-color: var(--whatsapp-green);
+        }
+
+        .fab-btn--call {
+            background-color: var(--primary-blue);
+        }
+
+        .page-loader {
+            position: fixed;
+            inset: 0;
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 1;
+            visibility: visible;
+            transition: opacity 0.35s ease, visibility 0.35s ease;
+        }
+
+        .page-loader.is-hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary-blue);
+            margin: 0 6px;
+            animation: bounce 0.9s infinite ease-in-out;
+        }
+
+        .loader-dot:nth-child(2) { animation-delay: 0.15s; background: var(--accent-red); }
+        .loader-dot:nth-child(3) { animation-delay: 0.3s; background: var(--whatsapp-green); }
+
+        @keyframes bounce {
+            0%, 80%, 100% { transform: translateY(0); opacity: 0.5; }
+            40% { transform: translateY(-10px); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-loader" id="pageLoader" aria-hidden="true">
+        <div class="loader-dot"></div>
+        <div class="loader-dot"></div>
+        <div class="loader-dot"></div>
+    </div>
+
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="header-left">
+                <a href="#" class="brand">
+                    <span class="brand-easy">Easy</span>
+                    <span class="brand-care">Care</span>
+                    <span class="brand-motors">Motors</span>
+                </a>
+                <a href="tel:+263715296613" class="header-call" aria-label="Call Easy Care Motors">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>+263 715 296 613</span>
+                </a>
+            </div>
+            <nav class="nav-links">
+                <a href="#diagnostics">Services</a>
+                <a href="#fleet">Fleet</a>
+                <a href="#book-now" class="nav-cta">Book Now</a>
+                <a href="#location">Location</a>
+            </nav>
+            <button class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <section class="hero-section">
+        <div class="swiper mySwiper">
+            <div class="swiper-wrapper">
+                <div class="swiper-slide" style="background-image: url('Images/VOXY.jpg'); background-size: cover; background-position: center;">
+                    <div class="slide-overlay"></div>
+                    <div class="hero-content">
+                        <h1 class="hero-title">All Japanese Vehicles</h1>
+                        <p class="hero-subtitle">D4 Engine Specialists + Complete Japanese Car Service and many more</p>
+                        <a href="#book-now" class="btn-cta">Book $15 Diagnostic</a>
+                    </div>
+                </div>
+                <div class="swiper-slide" style="background-image: url('Images/Hero image 12.webp'); background-size: cover; background-position: center;">
+                    <div class="slide-overlay"></div>
+                    <div class="hero-content">
+                        <h1 class="hero-title">Complete Japanese Vehicle Service</h1>
+                        <p class="hero-subtitle">D4 Engine Experts + Full Range Car Care</p>
+                        <a href="#book-now" class="btn-cta">Book $15 Diagnostic</a>
+                    </div>
+                </div>
+            </div>
+            <div class="swiper-pagination"></div>
+        </div>
+    </section>
+
+    <div class="specialist-strip">
+        <div class="logo-track">
+            <div class="logo-item"><img src="Images/Toyota logo 2.png" alt="Toyota"><span>Nadia D4</span></div>
+            <div class="logo-item"><img src="Images/Toyota logo 2.png" alt="Toyota"><span>Corona Premio</span></div>
+            <div class="logo-item"><img src="Images/Toyota logo 2.png" alt="Toyota"><span>Vista D4</span></div>
+            <div class="logo-item"><img src="Images/Toyota logo 2.png" alt="Toyota"><span>Avensis D4</span></div>
+            <div class="logo-item"><img src="Images/Toyota logo 2.png" alt="Toyota"><span>Altezza D4</span></div>
+            <div class="logo-item"><img src="Images/Honda logo.jpg" alt="Honda"><span>Honda CRV D4</span></div>
+            <div class="logo-item"><img src="Images/Mazda logo.png" alt="Mazda"><span>Mazda</span></div>
+            <div class="logo-item"><img src="Images/Nissan logo.png" alt="Nissan"><span>Nissan</span></div>
+            
+            <div class="logo-item"><img src="Images/Toyota logo 2.png" alt="Toyota"><span>Nadia D4</span></div>
+            <div class="logo-item"><img src="Images/Toyota logo 2.png" alt="Toyota"><span>Corona Premio</span></div>
+            <div class="logo-item"><img src="Images/Toyota logo 2.png" alt="Toyota"><span>Vista D4</span></div>
+            <div class="logo-item"><img src="Images/Toyota logo 2.png" alt="Toyota"><span>Avensis D4</span></div>
+            <div class="logo-item"><img src="Images/Toyota logo 2.png" alt="Toyota"><span>Altezza D4</span></div>
+            <div class="logo-item"><img src="Images/Honda logo.jpg" alt="Honda"><span>Honda CRV D4</span></div>
+            <div class="logo-item"><img src="Images/Mazda logo.png" alt="Mazda"><span>Mazda</span></div>
+            <div class="logo-item"><img src="Images/Nissan logo.png" alt="Nissan"><span>Nissan</span></div>
+        </div>
+    </div>
+
+    <section class="section-padding diagnostics-section reveal" id="diagnostics">
+        <i class="fa-solid fa-microchip fa-3x" style="color: var(--accent-red); margin-bottom: 20px;"></i>
+        <h2>Complete Japanese Vehicle Diagnostics</h2>
+        <p>State-of-the-art scanning for all Japanese Vehicles - D4 Engine Specialists + General Car Care</p>
+        
+        <div class="price-box">
+            <div class="price-display">
+                <span class="currency">$</span>
+                <span id="price-counter">0</span>
+            </div>
+            <p>Flat Rate</p>
+        </div>
+
+        <div class="service-grid">
+            <div class="service-card reveal">
+                <i class="fa-solid fa-car-on" style="color: var(--accent-red);"></i>
+                <h3>Complete Japanese Vehicle Repairs</h3>
+                <p>D4 Engine Specialists + Full Japanese Car Service</p>
+                <p>We service ALL Japanese vehicles - not just D4 engines. From complex D4 issues to general maintenance like brakes, suspension, transmission, and electrical systems for Toyota, Honda, Nissan, Mazda, and more.</p>
+                <p><strong>Services:</strong> D4 engine rebuilds, general repairs, transmission service, brakes, suspension, electrical diagnostics, AC service, routine maintenance, and many more.</p>
+            </div>
+            <div class="service-card reveal">
+                <i class="fa-solid fa-car-battery"></i>
+                <h3>Genuine Parts for All Japanese Vehicles</h3>
+                <p>D4 Engine Components + Complete Japanese Car Parts</p>
+                <p>Comprehensive inventory for both D4 engines and general Japanese vehicles. From specialized D4 injectors to general parts like brake pads, filters, and timing belts for all major Japanese makes.</p>
+                <p><strong>Available:</strong> D4 injectors, sensors, engine parts, transmission components, brakes, suspension, electrical parts, maintenance kits for all Japanese vehicles, and many more.</p>
+            </div>
+        </div>
+
+        <h3 style="margin-top: var(--space-xl); color: var(--white); font-size: 1.3rem;">Common Issues We Fix - D4 Engines & All Japanese Cars</h3>
+        <div class="issues-grid">
+            <div class="issue-item reveal">
+                <i class="fa-solid fa-exclamation-triangle" style="color: var(--accent-red);"></i>
+                <span>Check Engine Light</span>
+            </div>
+            <div class="issue-item reveal">
+                <i class="fa-solid fa-oil-can" style="color: var(--accent-red);"></i>
+                <span>Oil Leaks</span>
+            </div>
+            <div class="issue-item reveal">
+                <i class="fa-solid fa-temperature-high" style="color: var(--accent-red);"></i>
+                <span>Overheating</span>
+            </div>
+            <div class="issue-item reveal">
+                <i class="fa-solid fa-gauge-high" style="color: var(--accent-red);"></i>
+                <span>Poor Performance</span>
+            </div>
+            <div class="issue-item reveal">
+                <i class="fa-solid fa-smog" style="color: var(--accent-red);"></i>
+                <span>Excess Smoke</span>
+            </div>
+            <div class="issue-item reveal">
+                <i class="fa-solid fa-gas-pump" style="color: var(--accent-red);"></i>
+                <span>Fuel Issues</span>
+            </div>
+            <div class="issue-item reveal">
+                <i class="fa-solid fa-microchip" style="color: var(--accent-red);"></i>
+                <span>ECU Faults</span>
+            </div>
+            <div class="issue-item reveal">
+                <i class="fa-solid fa-clock" style="color: var(--accent-red);"></i>
+                <span>Timing Belt</span>
+            </div>
+            <div class="issue-item reveal">
+                <i class="fa-solid fa-fan" style="color: var(--accent-red);"></i>
+                <span>Turbo Issues</span>
+            </div>
+            <div class="issue-item reveal">
+                <i class="fa-solid fa-car-battery" style="color: var(--accent-red);"></i>
+                <span>Battery Problems</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding gallery-section reveal" id="fleet">
+        <h2>Our Specialist Fleet & Service Range</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item reveal is-visible">
+                <img src="Images/Toyota Nadia D4.jpeg" alt="Toyota Nadia D4 - Professional diagnostic and repair services for Toyota Nadia D4 engines" loading="lazy">
+                <div class="model-tag">Toyota Nadia D4</div>
+            </div>
+            <div class="gallery-item reveal is-visible">
+                <img src="Images/Toyota Avensis D4.jpg" alt="Toyota Avensis D4 - Expert maintenance and repairs for Toyota Avensis D4 models" loading="lazy">
+                <div class="model-tag">Toyota Avensis D4</div>
+            </div>
+            <div class="gallery-item reveal is-visible">
+                <img src="Images/Honda CRV D4.jpeg" alt="Honda CRV D4 - Specialized service for Honda CRV D4 SUVs and crossovers" loading="lazy">
+                <div class="model-tag">Honda CRV D4</div>
+            </div>
+            <div class="gallery-item reveal is-visible">
+                <img src="Images/Toyota Avensis D4.jpg" alt="Toyota Corona Premio D4 - Complete diagnostic and repair solutions for Toyota Corona Premio D4" loading="lazy">
+                <div class="model-tag">Toyota Corona Premio D4</div>
+            </div>
+            <div class="gallery-item reveal is-visible">
+                <img src="Images/Toyota Nadia D4.jpeg" alt="Toyota Vista D4 - Professional servicing for Toyota Vista D4 vehicles" loading="lazy">
+                <div class="model-tag">Toyota Vista D4</div>
+            </div>
+            <div class="gallery-item reveal is-visible">
+                <img src="Images/kia sedona.jpg" alt="Kia Sedona - Comprehensive maintenance and repair services for Kia Sedona minivans" loading="lazy">
+                <div class="model-tag">Kia Sedona</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding lead-form-section reveal" id="book-now">
+        <div class="form-container reveal">
+            <h2 style="text-align: center; color: var(--primary-blue); margin-bottom: 20px;">Book Your Check-Up</h2>
+            <form id="whatsappForm">
+                <div class="form-group">
+                    <label>Your Name</label>
+                    <input type="text" id="name" class="form-control" placeholder="e.g., Tinashe" required>
+                </div>
+                <div class="form-group">
+                    <label>Car Model</label>
+                    <select id="model" class="form-control" required>
+                        <option value="" disabled selected>Select your car</option>
+                        <option value="Toyota Nadia D4">Toyota Nadia D4</option>
+                        <option value="Toyota Avensis D4">Toyota Avensis D4</option>
+                        <option value="Honda CRV D4">Honda CRV D4</option>
+                        <option value="Corona Premio D4">Corona Premio D4</option>
+                        <option value="Toyota Vista D4">Toyota Vista D4</option>
+                        <option value="Toyota Altezza D4">Toyota Altezza D4</option>
+                        <option value="Kia Sedona">Kia Sedona</option>
+                        <option value="Other">Other Model</option>
+                    </select>
+                </div>
+                <div class="form-group" id="otherModelGroup" style="display: none;">
+                    <label>Specify Your Car Model</label>
+                    <input type="text" id="otherModel" class="form-control" placeholder="e.g., Nissan Skyline, Mazda RX-7, etc.">
+                </div>
+                <div class="form-group">
+                    <label>Describe the Issue</label>
+                    <textarea id="issue" class="form-control" rows="3" placeholder="e.g., Loss of power, Check engine light on..."></textarea>
+                </div>
+                <button type="submit" class="btn-submit">
+                    <i class="fa-brands fa-whatsapp fa-lg"></i> Book via WhatsApp
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <section class="map-container reveal" id="location">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3798.0!2d31.0!3d-17.8!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTfCsDQ4JzAwLjAiUyAzMcKwMDAnMDAuMCJF!5e0!3m2!1sen!2szw!4v1600000000000!5m2!1sen!2szw" allowfullscreen="" loading="lazy"></iframe>
+        <div style="text-align: center; background: #eee; padding: 10px;">
+            <p><strong>5 Sherwood Crescent, Cnr Simon Mazorodze & Sherwood Drive</strong><br>(Next to Big Sam Trucks)</p>
+        </div>
+    </section>
+
+    <footer class="footer reveal">
+        <h3>Easy Care Motors</h3>
+        <p>Experts in D4 Engines</p>
+        <div class="footer-phones">
+            <a href="tel:+263715296613">+263 715 296 613</a>
+            <a href="tel:+263774042212">+263 774 042 212</a>
+            <a href="tel:+263733804694">+263 733 804 694</a>
+        </div>
+        <p style="margin-top: 20px;">Email: achimwaza1@gmail.com</p>
+        <p style="font-size: 0.8rem; margin-top: 20px;">&copy; 2026 Easy Care Motors. All Rights Reserved.</p>
+        <p style="font-size: 0.8rem; margin-top: 8px;"><a href="https://wa.me/263714603637" target="_blank" rel="noopener">by Pixify Web Development</a></p>
+    </footer>
+
+    <div class="fab-stack">
+        <a href="tel:+263715296613" class="fab-btn fab-btn--call" aria-label="Call Easy Care Motors">
+            <i class="fa-solid fa-phone"></i>
+        </a>
+        <a href="https://wa.me/263715296613" class="fab-btn fab-btn--whatsapp" target="_blank" rel="noopener" aria-label="WhatsApp Easy Care Motors">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        window.addEventListener('load', () => {
+            document.body.classList.add('is-loaded');
+            const loader = document.getElementById('pageLoader');
+            if (loader) loader.classList.add('is-hidden');
+        });
+
+        // 1. Initialize Swiper (Hero Carousel)
+        const swiper = new Swiper(".mySwiper", {
+            loop: true,
+            autoplay: {
+                delay: 20000,
+                disableOnInteraction: false,
+            },
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+        });
+
+        // 2. Price Counter Animation ($0 -> $15)
+        const priceElement = document.getElementById('price-counter');
+        
+        // Fallback: Trigger animation after page load
+        setTimeout(() => {
+            if (priceElement.innerHTML === '0') {
+                animateValue(priceElement, 0, 15, 1500);
+            }
+        }, 1000);
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && priceElement.innerHTML === '0') {
+                    animateValue(priceElement, 0, 15, 1500);
+                    observer.unobserve(entry.target); // Run only once
+                }
+            });
+        }, { threshold: 0.5 });
+
+        observer.observe(document.querySelector('.diagnostics-section'));
+
+        function animateValue(obj, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                obj.innerHTML = Math.floor(progress * (end - start) + start);
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // 3. WhatsApp Form Logic
+        document.getElementById('whatsappForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const model = document.getElementById('model').value;
+            const otherModel = document.getElementById('otherModel').value;
+            const issue = document.getElementById('issue').value;
+            
+            // Determine final model value
+            let finalModel = model;
+            if (model === 'Other' && otherModel) {
+                finalModel = otherModel;
+            }
+            
+            // Build the message
+            const message = `Hi Easy Care Motors, my name is ${name}. I have a ${finalModel} with the following issue: ${issue}. Can I book a $15 diagnostic?`;
+            
+            // Encode for URL
+            const encodedMsg = encodeURIComponent(message);
+            
+            // Redirect to primary number
+            const whatsappURL = `https://wa.me/263715296613?text=${encodedMsg}`;
+            
+            window.open(whatsappURL, '_blank');
+        });
+
+        // 4. Custom Model Field Toggle
+        const modelSelect = document.getElementById('model');
+        const otherModelGroup = document.getElementById('otherModelGroup');
+        const otherModelInput = document.getElementById('otherModel');
+        
+        modelSelect.addEventListener('change', function() {
+            if (this.value === 'Other') {
+                otherModelGroup.style.display = 'block';
+                otherModelInput.required = true;
+            } else {
+                otherModelGroup.style.display = 'none';
+                otherModelInput.required = false;
+                otherModelInput.value = '';
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+        
+        if (mobileMenuToggle && navLinks) {
+            mobileMenuToggle.addEventListener('click', () => {
+                const isExpanded = mobileMenuToggle.getAttribute('aria-expanded') === 'true';
+                navLinks.classList.toggle('active');
+                mobileMenuToggle.setAttribute('aria-expanded', !isExpanded);
+                
+                // Toggle icon
+                const icon = mobileMenuToggle.querySelector('i');
+                if (icon) {
+                    icon.className = isExpanded ? 'fa-solid fa-bars' : 'fa-solid fa-times';
+                }
+            });
+            
+            // Close menu when clicking on a link
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navLinks.classList.remove('active');
+                    mobileMenuToggle.setAttribute('aria-expanded', 'false');
+                    const icon = mobileMenuToggle.querySelector('i');
+                    if (icon) {
+                        icon.className = 'fa-solid fa-bars';
+                    }
+                });
+            });
+        }
+
+        const revealTargets = document.querySelectorAll(
+            '.diagnostics-section, .service-card, .issue-item, .gallery-section, .gallery-item, .lead-form-section, .form-container, .map-container, .footer'
+        );
+        revealTargets.forEach(el => el.classList.add('reveal'));
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -10% 0px' });
+
+        revealTargets.forEach(el => revealObserver.observe(el));
+    </script>
+</body>
+</html>
